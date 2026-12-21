@@ -9,11 +9,11 @@
     "memoria-sem-chave": "bin/memoria-sem-chave.mjs"
   },
   "scripts": {
-    "test": "node --test tests/auditor.test.js tests/ui.test.js",
+    "test": "node --test tests/auditor.test.js tests/ui.test.js tests/a132-qualidade.test.js",
     "check": "node scripts/check.mjs",
     "fuzz": "node scripts/fuzz.mjs",
     "mutation": "node scripts/mutation.mjs",
-    "coverage": "node --experimental-test-coverage --test-coverage-lines=95 --test-coverage-branches=85 --test-coverage-functions=90 --test tests/auditor.test.js tests/ui.test.js",
+    "coverage": "node --experimental-test-coverage --test-coverage-lines=95 --test-coverage-branches=85 --test-coverage-functions=90 --test tests/auditor.test.js tests/ui.test.js tests/a132-qualidade.test.js",
     "gate-visual": "node scripts/gate-visual.mjs",
     "lint": "node scripts/lint.mjs",
     "typecheck": "node scripts/typecheck.mjs",
