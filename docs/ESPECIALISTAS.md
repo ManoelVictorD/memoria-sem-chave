@@ -27,5 +27,5 @@ com motivo, amarrado ao HEAD publicado e ao CI ao vivo.
 | ESP-17 | Código limpo e higiene | PASSA | lint e contrato de tipos locais que reprovam no CI, sem travessão e sem TODO órfão |
 | ESP-18 | Documentação e DX | PASSA | produto, arquitetura, ADR, design, dicionário de dados, mobile, ameaças, arsenal e incidente |
 | ESP-19 | Release e supply chain | PASSA | tag SemVer com SBOM SPDX e atestação de proveniência no workflow de release, actions por SHA e SBOM CycloneDX no CI |
-| ESP-20 | Observabilidade e incidente | PASSA | uptime horário do Pages, `security.txt`, issue de alerta e rollback em `docs/ROLLBACK.md` |
+| ESP-20 | Observabilidade e incidente | PASSA | uptime horário do Pages, `security.txt`, issue de alerta, rollback em `docs/ROLLBACK.md` e SLO numérico em `docs/SLO.md`: disponibilidade de 99,5% das verificações horárias do mês (orçamento de erro de no máximo 3 verificações), peso no celular dentro do teto gzip e RTO de rollback de até 60 segundos com drill exercitado |
 | ESP-21 | Dados, ML e IA Aplicada | N/A | sem modelo nem inferência: regras determinísticas sobre a configuração declarada, superfície de ML inexistente |
