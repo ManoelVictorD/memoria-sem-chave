@@ -1,0 +1,39 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  testes:
+    name: Testes e gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Testes
+        run: npm test
+      - name: Gate estatico e frescor
+        run: npm run check
+      - name: Cobertura
+        run: npm run coverage
+      - name: CLI nos exemplos
+        run: |
+          node bin/memoria-sem-chave.mjs examples/bem-fechado.json
+          node bin/memoria-sem-chave.mjs examples/ponte-aberta.json && exit 1 || test $? -eq 2
+          node bin/memoria-sem-chave.mjs examples/inventario.txt --json > /dev/null && exit 1 || test $? -eq 1
+  fuzz-mutacao:
+    name: Fuzz e mutacao
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm run fuzz
+      - run: npm run mutation

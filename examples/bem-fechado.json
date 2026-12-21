@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "memoria": {
+      "url": "https://127.0.0.1:8765/mcp",
+      "transport": "http",
+      "version": "19.2.5",
+      "headers": { "Authorization": "Bearer ${MEMORIA_TOKEN}" },
+      "tools": ["memory_read"]
+    },
+    "arquivos": { "command": "mcp-arquivos", "args": ["--somente-leitura", "/projeto"] }
+  }
+}

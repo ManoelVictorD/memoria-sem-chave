@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ponte-memoria": {
+      "url": "http://0.0.0.0:8765/mcp",
+      "transport": "http",
+      "version": "19.2.4",
+      "command": "prism-coder-bridge",
+      "cors": "*",
+      "tools": ["memory_read", "memory_write", "memory_delete"]
+    }
+  }
+}

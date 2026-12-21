@@ -1,0 +1,17 @@
+{
+  "name": "memoria-sem-chave",
+  "version": "1.0.0",
+  "description": "Auditoria local de pontes MCP e memoria de agente: inventaria, testa autenticacao e versao sem explorar falha e entrega roteiro de correcao.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Manoel Victor Duarte",
+  "bin": { "memoria-sem-chave": "bin/memoria-sem-chave.mjs" },
+  "scripts": {
+    "test": "node --test tests/auditor.test.js tests/ui.test.jsauditor.test.js tests/ui.test.js",
+    "check": "node scripts/check.mjs",
+    "fuzz": "node scripts/fuzz.mjs",
+    "mutation": "node scripts/mutation.mjs",
+    "coverage": "node --experimental-test-coverage --test tests/auditor.test.js tests/ui.test.js"
+  },
+  "engines": { "node": ">=20" }
+}

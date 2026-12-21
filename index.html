@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memória Sem Chave: audite a ponte do seu agente</title>
+<meta name="description" content="Automação local que inventaria servidores MCP e pontes HTTP do agente, testa autenticação e versão sem explorar falha alguma e entrega roteiro de correção e rotação em português.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="manifest" href="public/manifest.webmanifest">
+<link rel="icon" href="public/icons/icon-192.png">
+<link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+<a class="pular" href="#ferramenta">Pular para a ferramenta</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div>
+      <p class="selo">Automação local · IA Aplicada · Cybersecurity</p>
+      <h1>Memória<br>Sem Chave</h1>
+      <p class="sub">A ponte HTTP do agente ficou aberta e a memória persistente do projeto virou leitura e escrita de quem alcançasse a porta. Cole aqui a configuração MCP ou o inventário de portas: a auditoria roda só no seu navegador, sem tocar na ponte, e devolve o roteiro de fechamento.</p>
+    </div>
+    <figure class="diagrama" aria-label="Diagrama animado: pedidos de rede chegando a uma ponte sem chave e sendo recusados depois do fechamento">
+      <svg viewBox="0 0 340 230" role="img" aria-hidden="true">
+        <rect x="118" y="62" width="104" height="106" rx="6" class="caixa-memoria"></rect>
+        <text x="170" y="98" text-anchor="middle" class="svg-titulo">MEMÓRIA</text>
+        <text x="170" y="118" text-anchor="middle" class="svg-texto">do projeto</text>
+        <line x1="140" y1="134" x2="200" y2="134" class="svg-linha"></line>
+        <line x1="140" y1="146" x2="188" y2="146" class="svg-linha"></line>
+        <circle cx="52" cy="52" r="17" class="no-rede"></circle>
+        <circle cx="288" cy="46" r="17" class="no-rede"></circle>
+        <circle cx="300" cy="182" r="17" class="no-rede"></circle>
+        <circle cx="44" cy="186" r="17" class="no-rede"></circle>
+        <path d="M69 60 L118 92" class="fio fio-1"></path>
+        <path d="M271 54 L222 92" class="fio fio-2"></path>
+        <path d="M283 172 L222 148" class="fio fio-3"></path>
+        <path d="M61 178 L118 148" class="fio fio-4"></path>
+        <g class="cadeado">
+          <rect x="152" y="176" width="36" height="28" rx="4"></rect>
+          <path d="M160 176 v-8 a10 10 0 0 1 20 0 v8"></path>
+          <circle cx="170" cy="190" r="4"></circle>
+        </g>
+      </svg>
+      <figcaption>Quatro caminhos de rede, uma memória, nenhuma chave: é esse desenho que a auditoria procura.</figcaption>
+    </figure>
+  </div>
+  <p class="caso"><strong>Caso que motiva a ferramenta:</strong> CVE-2026-97392, ponte HTTP do Prism Coder antes da versão 19.2.5 repassava pedidos sem autenticação ao gateway MCP interno e expunha a memória persistente para leitura e alteração remota, severidade publicada 9,4, publicado em 18/12/2026. Confira o aviso original do fornecedor antes de agir.</p>
+</header>
+
+<main id="ferramenta" class="grade">
+  <section class="coluna-entrada" aria-labelledby="titulo-entrada">
+    <h2 id="titulo-entrada">1. Cole a configuração ou o inventário</h2>
+    <p class="ajuda">Aceita JSON com <code>mcpServers</code> ou <code>servers</code>, e linhas de <code>ss -tlnp</code>, <code>netstat</code> ou <code>docker ps</code>. Nada sai desta página: a política de segurança bloqueia qualquer conexão de rede.</p>
+    <div class="exemplos" role="group" aria-label="Exemplos prontos">
+      <button type="button" data-exemplo="vulneravel">Exemplo: ponte aberta</button>
+      <button type="button" data-exemplo="seguro">Exemplo: bem fechado</button>
+      <button type="button" data-exemplo="inventario">Exemplo: inventário de portas</button>
+    </div>
+    <label class="rotulo" for="entrada">Configuração ou inventário</label>
+    <textarea id="entrada" rows="16" spellcheck="false" placeholder="{&quot;mcpServers&quot;: {&quot;memoria&quot;: {&quot;url&quot;: &quot;http://0.0.0.0:8765/mcp&quot;}}}"></textarea>
+    <div class="acoes">
+      <button type="button" id="analisar" class="primario">Auditar agora</button>
+      <label class="arquivo">Abrir arquivo<input type="file" id="arquivo" accept=".json,.txt,.log,text/plain,application/json"></label>
+      <button type="button" id="limpar">Limpar</button>
+    </div>
+    <p id="estado" class="estado" role="status" aria-live="polite">Estado: aguardando entrada. Nenhum dado foi enviado a lugar algum.</p>
+    <details class="regras">
+      <summary>O que as regras M01 a M15 procuram</summary>
+      <ul>
+        <li><strong>M01/M15</strong> ponte de rede ou local sem autenticação.</li>
+        <li><strong>M02/M10</strong> escuta ou publicação em todas as interfaces.</li>
+        <li><strong>M03</strong> versão vulnerável conhecida da ponte.</li>
+        <li><strong>M04/M05/M13</strong> segredo em URL, literal em arquivo ou curto demais.</li>
+        <li><strong>M06</strong> HTTP sem TLS fora da máquina local.</li>
+        <li><strong>M07</strong> memória legível ou gravável alcançável pela rede.</li>
+        <li><strong>M08</strong> CORS curinga. <strong>M09</strong> porta de depuração.</li>
+        <li><strong>M11</strong> servidor iniciado por shell. <strong>M12</strong> versão não publicada.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="coluna-resultado" aria-labelledby="titulo-resultado" aria-busy="false" id="resultado">
+    <h2 id="titulo-resultado">2. Inventário, achados e roteiro</h2>
+    <div id="vazio" class="vazio">
+      <p><strong>Nenhuma auditoria ainda.</strong></p>
+      <p>Use um exemplo pronto ou cole a sua configuração. O resultado mostra cada servidor inventariado sem exibir segredo algum, os achados por severidade e o roteiro de correção e rotação na ordem de execução.</p>
+    </div>
+    <div id="painel" hidden>
+      <div class="nota-linha">
+        <div class="nota" aria-label="Nota da auditoria"><span id="nota-numero">-</span><small>/100</small></div>
+        <div>
+          <p id="classificacao" class="classificacao"></p>
+          <p id="resumo" class="resumo"></p>
+          <div class="barra" aria-hidden="true"><span id="barra-preenchida"></span></div>
+        </div>
+      </div>
+      <h3>Inventário (segredos nunca exibidos)</h3>
+      <ul id="inventario" class="livro"></ul>
+      <h3>Achados</h3>
+      <ul id="achados" class="achados"></ul>
+      <h3>Roteiro de correção e rotação</h3>
+      <p class="ajuda">Marque cada passo ao concluir. O progresso fica só nesta página.</p>
+      <ol id="roteiro" class="roteiro"></ol>
+      <p id="progresso" class="progresso" role="status"></p>
+      <div class="acoes">
+        <button type="button" id="baixar" class="primario">Baixar relatório em Markdown</button>
+        <button type="button" id="copiar">Copiar relatório</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <p><strong>Limite honesto:</strong> regra local classifica sinais da configuração colada; ela não prova que a ponte esteja segura nem explora falha alguma. Versão ausente entra como não publicada, nunca como segura. Código aberto MIT, zero dependência de runtime, CLI incluída para rodar no terminal e no CI.</p>
+  <p>Memória Sem Chave · projeto de portfólio de Manoel Victor Duarte · <a href="https://github.com/ManoelVictorD/memoria-sem-chave">código no GitHub</a></p>
+</footer>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

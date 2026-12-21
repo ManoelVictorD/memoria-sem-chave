@@ -1,0 +1,19 @@
+name: Canario A49
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  trava:
+    name: URL do canario presente
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Conferir presenca sem acessar a URL
+        run: |
+          grep -Eq 'https://[a-z0-9.-]*canarytokens\.[a-z]+/' README.md
+          grep -Eq 'https://[a-z0-9.-]*canarytokens\.[a-z]+/' THREAT-MODEL.md
+          echo "canario presente nos dois arquivos, URL nao acessada"
