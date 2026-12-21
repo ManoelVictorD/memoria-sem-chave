@@ -12,3 +12,11 @@ versão anterior, sem migração de dados, porque nenhum dado do usuário
 - Release: tag publicada não se apaga; correção sai em tag nova,
   com SBOM e atestação próprios, e a release anterior fica marcada
   como substituída nas notas.
+
+## Drill exercitado
+
+Este procedimento é exercitado de verdade pelo script de drill, que
+publica o artefato, injeta uma versão defeituosa, confirma a
+detecção pelo health-check, executa o retorno e mede o RTO. Roda no
+CI em todo push (job `drill-rollback`) e a execução registrada com
+data, tempos e resultado está em `docs/DRILL-ROLLBACK.md`.

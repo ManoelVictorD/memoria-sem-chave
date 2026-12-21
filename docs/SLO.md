@@ -15,6 +15,7 @@ que o repositório já roda.
 | Correção da análise | Suíte `npm test` com cobertura mínima de 95% de linhas, 85% de branches e 90% de funções, mais fuzz e mutação no CI | 100% dos deploys com a suíte verde no HEAD publicado |
 | Peso no celular | `scripts/perf-budget.mjs` em gzip sobre os arquivos que o Pages entrega: HTML até 30 KB, JavaScript até 60 KB, CSS até 30 KB, total até 100 KB | 100% dos deploys dentro do teto |
 | Frescor do caso de referência | Gate de frescor no CI com validade declarada da fonte do caso | Nenhum deploy com a fonte vencida |
+| RTO de rollback | Drill exercitado `scripts/drill-rollback.mjs` no CI (job `drill-rollback`): falha injetada, detecção pelo health-check e republicação do artefato anterior, com registro em `docs/DRILL-ROLLBACK.md` | Mecanismo de retorno em até 60 segundos da detecção à página saudável |
 
 ## Orçamento de erro
 
