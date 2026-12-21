@@ -17,9 +17,9 @@ com motivo, amarrado ao HEAD publicado e ao CI ao vivo.
 | ESP-07 | Mobile e PWA | PASSA | instalável com shortcuts, screenshots wide e narrow, maskable distinto e service worker versionado, `docs/MOBILE.md` |
 | ESP-08 | Desktop | N/A | sem aplicativo desktop empacotado: superfície inexistente, CLI local cobre o terminal |
 | ESP-09 | IoT e embarcados | N/A | sem firmware nem hardware: superfície inexistente |
-| ESP-10 | Cloud, DevOps e SRE | PASSA | workflows por SHA com `actions.lock`, Pages e uptime horário com issue de alerta |
+| ESP-10 | Cloud, DevOps e SRE | PASSA | workflows por SHA com `actions.lock`, Pages, uptime horário com issue de alerta, SLO com alvo numérico e orçamento de erro em `docs/SLO.md` e rollback em `docs/ROLLBACK.md` (21/12/2026, 13:30); drill exercitado com RTO medido segue lacuna declarada |
 | ESP-11 | Segurança ofensiva | PASSA | fuzz de 3000 entradas sobre o parser, canário A49 plantado sem acesso à URL |
-| ESP-12 | Segurança defensiva e AppSec | PASSA | CSP fechada, segredo nunca exibido, `THREAT-MODEL.md`, ZAP baseline com gate HIGH e regras justificadas |
+| ESP-12 | Segurança defensiva e AppSec | PASSA | CSP fechada, segredo nunca exibido, `THREAT-MODEL.md`, ZAP baseline com `fail_action: true` e regras justificadas, CodeQL e Semgrep como segunda SAST que reprova em ERROR no CI (21/12/2026, 13:30) |
 | ESP-13 | Privacidade, LGPD e governança de IA Aplicada | PASSA | sem coleta e sem rede, configuração colada nunca sai da máquina, `PRIVACY.md` |
 | ESP-14 | QA e testes | PASSA | unidade e interface, fuzz, mutação dirigida com break 100, cobertura com threshold, regressão visual pixel a pixel |
 | ESP-15 | Performance | PASSA | orçamento de peso medido em `scripts/perf-budget.mjs` e no gate, bem abaixo do teto |

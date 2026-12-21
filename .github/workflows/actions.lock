@@ -9,6 +9,7 @@ workflows:
         - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
     '.github/workflows/ci.yml':
         - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
+        - 'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         - 'actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec'
         - 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020'
         - 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02'
