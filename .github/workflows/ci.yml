@@ -14,13 +14,19 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: "22"
+          node-version: "24.24.0"
+      - name: Lint local
+        run: npm run lint
+      - name: Contrato de tipos do nucleo
+        run: npm run typecheck
       - name: Testes
         run: npm test
       - name: Gate estatico e frescor
         run: npm run check
-      - name: Cobertura
+      - name: Cobertura com threshold
         run: npm run coverage
+      - name: Orcamento de performance
+        run: npm run perf-budget
       - name: CLI nos exemplos
         run: |
           node bin/memoria-sem-chave.mjs examples/bem-fechado.json
@@ -34,7 +40,7 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: "22"
+          node-version: "24.24.0"
       - run: npm run fuzz
       - run: npm run mutation
   gate-visual:
@@ -47,7 +53,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          node-version: "22"
+          node-version: "24.24.0"
       - name: Instalar ferramentas do gate visual
         run: npm ci --ignore-scripts --prefix tools-visual
       - name: Confirmar Chrome pre-instalado no runner
@@ -68,3 +74,98 @@ jobs:
             tests/visual/matriz/*.png
           if-no-files-found: ignore
           retention-days: 30
+
+  gitleaks:
+    name: Gitleaks (historico completo)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Validar configuracao do Gitleaks (trava A51)
+        run: |
+          if [ -f .gitleaks.toml ]; then
+            grep -q '^\[extend\]' .gitleaks.toml && grep -q 'useDefault = true' .gitleaks.toml || { echo "FALHA (A51): .gitleaks.toml sem extend useDefault"; exit 1; }
+            echo "A51 OK: .gitleaks.toml estende a config padrao"
+          else
+            echo "A51 OK: sem .gitleaks.toml customizado"
+          fi
+      - name: Gitleaks detect
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_CONFIG: .gitleaks.toml
+          GITLEAKS_VERSION: 8.28.0
+  dep-audit:
+    name: Auditoria de dependencias
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.24.0"
+      - name: npm audit das ferramentas do gate visual
+        run: npm audit --prefix tools-visual --audit-level=high
+  sbom:
+    name: SBOM (CycloneDX)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.24.0"
+      - name: Instalar ferramentas do gate visual
+        run: npm ci --ignore-scripts --prefix tools-visual
+      - name: Gerar SBOM (CycloneDX)
+        working-directory: tools-visual
+        run: npm sbom --sbom-format cyclonedx > ../sbom.cdx.json
+      - name: Publicar SBOM como artefato
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cdx.json
+          retention-days: 90
+  dependency-review:
+    name: Dependency review (PRs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    if: github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - name: Dependency review (HIGH e CRITICAL bloqueiam o PR)
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
+  console-check:
+    name: Console silencioso (console-check)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: "24.24.0"
+      - name: Instalar ferramentas do gate visual
+        run: npm ci --ignore-scripts --prefix tools-visual
+      - name: Confirmar Chrome pre-instalado no runner
+        run: |
+          command -v google-chrome || command -v chromium || command -v chromium-browser || { echo "Chrome/Chromium nao encontrado no runner"; exit 1; }
+      - name: console-check
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: npm run console-check

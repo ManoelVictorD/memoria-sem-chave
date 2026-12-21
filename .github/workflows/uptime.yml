@@ -1,0 +1,29 @@
+name: Monitoramento (uptime)
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+concurrency:
+  group: uptime
+  cancel-in-progress: true
+permissions:
+  contents: read
+  issues: write
+jobs:
+  uptime:
+    name: Health-check do Pages
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Site publicado responde 200 com o titulo
+        run: |
+          corpo=$(curl -s --max-time 30 https://manoelvictord.github.io/memoria-sem-chave/)
+          echo "$corpo" | grep -q "Memória Sem Chave" || { echo "Titulo nao encontrado"; exit 1; }
+          curl -s -o /dev/null -w "%{http_code}" --max-time 30 https://manoelvictord.github.io/memoria-sem-chave/.well-known/security.txt | grep -q 200
+          echo "Pages e security.txt no ar."
+      - name: Abrir issue de alerta se falhar
+        if: failure()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --repo "$GITHUB_REPOSITORY" --title "Monitoramento horario falhou" --body "O health-check do Pages falhou. Ver o run ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Fechar quando o site voltar." || true

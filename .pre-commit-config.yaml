@@ -1,0 +1,17 @@
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.28.0
+    hooks:
+      - id: gitleaks
+  - repo: local
+    hooks:
+      - id: lint-local
+        name: lint e contrato de tipos locais
+        entry: node scripts/lint.mjs
+        language: system
+        pass_filenames: false
+      - id: gate-estatico
+        name: gate estatico e frescor da fonte
+        entry: node scripts/check.mjs
+        language: system
+        pass_filenames: false

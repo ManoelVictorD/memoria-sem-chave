@@ -47,18 +47,22 @@ Regra local classifica sinais da configuração colada; não prova ausência de 
 ## Desenvolvimento
 
 ```bash
+npm run lint
+npm run typecheck
 npm test
 npm run check
 npm run fuzz
 npm run mutation
 npm run coverage
+npm run perf-budget
 npm ci --ignore-scripts --prefix tools-visual
 npm run gate-visual
+npm run console-check
 ```
 
 O gate visual roda axe-core (0 critical/serious em desktop, tablet e celular), regressão visual pixel a pixel com baseline versionada em `tests/visual/` e a matriz de larguras 320, 390, 430, 768, 1024, 1280, 1440 e 1920 px, mais paisagem de celular e de tablet, com zero rolagem horizontal. Ele usa o Chrome ou Chromium do sistema (`CHROMIUM_EXECUTABLE`) e as ferramentas fixadas em `tools-visual/`. Todas as actions do CI são fixadas por SHA de commit e registradas em `.github/workflows/actions.lock`.
 
-Documentação: [produto](docs/PRODUTO.md), [design](docs/DESIGN.md), [matriz de testes](docs/MATRIZ-TESTES.md), [arsenal](docs/ARSENAL.md) e [modelo de ameaças](THREAT-MODEL.md).
+Documentação: [produto](docs/PRODUTO.md), [design](docs/DESIGN.md), [matriz de testes](docs/MATRIZ-TESTES.md), [arsenal](docs/ARSENAL.md), [especialistas](docs/ESPECIALISTAS.md), [auditoria especializada](docs/AUDITORIA-ESPECIALIZADA.md), [modelo de ameaças](THREAT-MODEL.md) e [resposta a incidente](INCIDENT-RESPONSE.md). O CI roda ainda Gitleaks, TruffleHog, npm audit, dependency review, SBOM CycloneDX, Socket, ZAP baseline e uptime horário do Pages.
 
 ## Licença
 

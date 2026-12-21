@@ -13,8 +13,12 @@
     "check": "node scripts/check.mjs",
     "fuzz": "node scripts/fuzz.mjs",
     "mutation": "node scripts/mutation.mjs",
-    "coverage": "node --experimental-test-coverage --test tests/auditor.test.js tests/ui.test.js",
-    "gate-visual": "node scripts/gate-visual.mjs"
+    "coverage": "node --experimental-test-coverage --test-coverage-lines=95 --test-coverage-branches=85 --test-coverage-functions=90 --test tests/auditor.test.js tests/ui.test.js",
+    "gate-visual": "node scripts/gate-visual.mjs",
+    "lint": "node scripts/lint.mjs",
+    "typecheck": "node scripts/typecheck.mjs",
+    "perf-budget": "node scripts/perf-budget.mjs",
+    "console-check": "node scripts/console-check.mjs"
   },
   "engines": {
     "node": ">=20"
