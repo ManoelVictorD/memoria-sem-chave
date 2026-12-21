@@ -173,3 +173,9 @@ if (exemploInicial && EXEMPLOS[exemploInicial]) {
   entrada.value = EXEMPLOS[exemploInicial];
   auditar();
 }
+
+// PWA instalável: registra o service worker da casca. Sem suporte ou
+// fora de contexto seguro, a ferramenta abre igual, sem rede.
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}

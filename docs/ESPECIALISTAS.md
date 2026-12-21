@@ -1,26 +1,31 @@
-# Especialistas por disciplina
+# Especialistas por disciplina: memoria-sem-chave (ESP-01 a ESP-21)
 
-Vereditos da elevacao de 21/12/2026, referencia, decisao e evidencia
-por item. Evidencia amarrada a arvore do HEAD publicado.
+Nascimento em 21/12/2026. Numeração conferida contra o ROSTER
+oficial na passada ESP-01 a ESP-07 de 21/12/2026: cada código abaixo
+é o departamento do ROSTER, sem disciplina inventada. Veredito por
+especialista: PASSA com evidência ou N/A por superfície inexistente
+com motivo, amarrado ao HEAD publicado e ao CI ao vivo.
 
-- ESP-01: PASSA. Evidencia: nucleo puro em src/lib/auditor.js, pagina e CLI finas consumindo o mesmo contrato.
-- ESP-02: PASSA. Evidencia: CSP connect-src none, renderizacao so com textContent, segredo nunca exibido, THREAT-MODEL.md.
-- ESP-03: PASSA. Evidencia: QA visual com screenshot desktop, tablet e celular e baselines versionadas em tests/visual/.
-- ESP-04: PASSA. Evidencia: axe sem critical ou serious nos 3 tamanhos, rotulos, live region e pular para conteudo.
-- ESP-05: PASSA. Evidencia: performance com budget medido em scripts/perf-budget.mjs, total gzip bem abaixo do teto.
-- ESP-06: PASSA. Evidencia: testes de unidade e interface, fuzz de 3000 entradas, mutacao dirigida com break 100 e cobertura com threshold.
-- ESP-07: PASSA. Evidencia: supply chain com actions por SHA, actions.lock, SBOM CycloneDX, Socket e Scorecard.
-- ESP-08: PASSA. Evidencia: privacidade sem coleta e sem rede, configuracao colada nunca sai da maquina, PRIVACY.md.
-- ESP-09: PASSA. Evidencia: conteudo com fonte datada do CVE, validade de frescor e limite honesto declarado.
-- ESP-10: PASSA. Evidencia: responsivo na matriz de 320 a 1920 px e paisagens, zero rolagem horizontal.
-- ESP-11: PASSA. Evidencia: design de livro-caixa de portas com identidade propria e tokens versionados, docs/DESIGN.md.
-- ESP-12: PASSA. Evidencia: DAST ZAP baseline no site publicado com gate HIGH e regras justificadas em .zap/rules.tsv.
-- ESP-13: PASSA. Evidencia: dependencias com Dependabot npm e github-actions, cooldown de 7 dias e npm audit bloqueante.
-- ESP-14: PASSA. Evidencia: regressao visual pixel a pixel com pixelmatch e teto de diff de 0,5 por cento.
-- ESP-15: PASSA. Evidencia: orcamento de peso de celular declarado e medido no CI a cada push.
-- ESP-16: PASSA. Evidencia: teclado com pular para a ferramenta, foco visivel, alvos de toque de 44 px e movimento reduzido.
-- ESP-17: PASSA. Evidencia: lint e contrato de tipos locais que reprovam no CI, sem travessao e sem TODO orfao.
-- ESP-18: PASSA. Evidencia: frescor da fonte do caso com validade ate 20/01/2027 e gate que reprova ao vencer.
-- ESP-19: PASSA. Evidencia: observabilidade de Pages com uptime horario, security.txt e issue de alerta.
-- ESP-20: N/A. Evidencia: superficie inexistente, sem servidor, banco ou fila; pagina estatica e CLI local.
-- ESP-21: PASSA. Evidencia: documentacao completa com produto, design, matriz de testes, ameacas, arsenal e incidente.
+| Especialista | Disciplina | Veredito | Evidência ou motivo |
+|---|---|---|---|
+| ESP-01 | Produto e requisitos | PASSA | dor da ponte sem autenticação, JTBD, North Star e métrica de guarda em `docs/PRODUTO.md` |
+| ESP-02 | Arquitetura de software | PASSA | núcleo puro em `src/lib/auditor.js`, página e CLI finas no mesmo contrato, `docs/architecture.md` e ADR 0001 |
+| ESP-03 | UX, UI e design system | PASSA | livro-caixa de portas com identidade própria e tokens versionados, `docs/DESIGN.md` com referências adotadas e rejeitadas |
+| ESP-04 | Front-end | PASSA | renderização só com `textContent`, CSP `connect-src 'none'`, schema.org, Open Graph, sitemap e `lighthouserc.json` |
+| ESP-05 | Back-end e API | N/A | sem servidor, API pública, banco ou fila: superfície inexistente, página estática e CLI local |
+| ESP-06 | Dados e BI | PASSA | contrato do objeto de análise em `docs/DICIONARIO-DE-DADOS.md`, fonte do caso com validade e gate de frescor |
+| ESP-07 | Mobile e PWA | PASSA | instalável com shortcuts, screenshots wide e narrow, maskable distinto e service worker versionado, `docs/MOBILE.md` |
+| ESP-08 | Desktop | N/A | sem aplicativo desktop empacotado: superfície inexistente, CLI local cobre o terminal |
+| ESP-09 | IoT e embarcados | N/A | sem firmware nem hardware: superfície inexistente |
+| ESP-10 | Cloud, DevOps e SRE | PASSA | workflows por SHA com `actions.lock`, Pages e uptime horário com issue de alerta |
+| ESP-11 | Segurança ofensiva | PASSA | fuzz de 3000 entradas sobre o parser, canário A49 plantado sem acesso à URL |
+| ESP-12 | Segurança defensiva e AppSec | PASSA | CSP fechada, segredo nunca exibido, `THREAT-MODEL.md`, ZAP baseline com gate HIGH e regras justificadas |
+| ESP-13 | Privacidade, LGPD e governança de IA Aplicada | PASSA | sem coleta e sem rede, configuração colada nunca sai da máquina, `PRIVACY.md` |
+| ESP-14 | QA e testes | PASSA | unidade e interface, fuzz, mutação dirigida com break 100, cobertura com threshold, regressão visual pixel a pixel |
+| ESP-15 | Performance | PASSA | orçamento de peso medido em `scripts/perf-budget.mjs` e no gate, bem abaixo do teto |
+| ESP-16 | Acessibilidade | PASSA | axe sem critical nem serious nos três tamanhos, pular para a ferramenta, foco visível, `aria-live`, alvo de 44 px e movimento reduzido |
+| ESP-17 | Código limpo e higiene | PASSA | lint e contrato de tipos locais que reprovam no CI, sem travessão e sem TODO órfão |
+| ESP-18 | Documentação e DX | PASSA | produto, arquitetura, ADR, design, dicionário de dados, mobile, ameaças, arsenal e incidente |
+| ESP-19 | Release e supply chain | PASSA | tag SemVer com SBOM SPDX e atestação de proveniência no workflow de release, actions por SHA e SBOM CycloneDX no CI |
+| ESP-20 | Observabilidade e incidente | PASSA | uptime horário do Pages, `security.txt`, issue de alerta e rollback em `docs/ROLLBACK.md` |
+| ESP-21 | Dados, ML e IA Aplicada | N/A | sem modelo nem inferência: regras determinísticas sobre a configuração declarada, superfície de ML inexistente |

@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://manoelvictord.github.io/memoria-sem-chave/sitemap.xml

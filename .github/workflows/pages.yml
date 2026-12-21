@@ -27,7 +27,7 @@ jobs:
       - name: Montar site
         run: |
           mkdir -p _site/public/.well-known _site/public/icons _site/public/screenshots
-          cp index.html _site/
+          cp index.html sw.js sitemap.xml _site/
           cp -r src _site/
           cp public/manifest.webmanifest public/robots.txt _site/public/
           cp public/.well-known/security.txt _site/public/.well-known/
