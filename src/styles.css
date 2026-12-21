@@ -8,8 +8,8 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--papel);color:var(--tinta);font-family:var(--sans);line-height:1.55}
-.pular{position:absolute;left:-999px;top:0;background:var(--verde);color:#fff;padding:.7rem 1rem;z-index:5}
-.pular:focus{left:0}
+.pular{position:absolute;left:1rem;top:0;transform:translateY(-200%);background:var(--verde);color:#fff;padding:.7rem 1rem;z-index:5}
+.pular:focus{transform:none}
 .topo{background:var(--verde);color:#f2ecda;padding:2.6rem clamp(1rem,5vw,4rem) 1.6rem}
 .topo-grade{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2.4rem;max-width:1240px;margin:0 auto;align-items:center}
 .selo{letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;color:#e8c48a;margin:0 0 .6rem}

@@ -5,13 +5,18 @@
   "type": "module",
   "license": "MIT",
   "author": "Manoel Victor Duarte",
-  "bin": { "memoria-sem-chave": "bin/memoria-sem-chave.mjs" },
+  "bin": {
+    "memoria-sem-chave": "bin/memoria-sem-chave.mjs"
+  },
   "scripts": {
-    "test": "node --test tests/auditor.test.js tests/ui.test.jsauditor.test.js tests/ui.test.js",
+    "test": "node --test tests/auditor.test.js tests/ui.test.js",
     "check": "node scripts/check.mjs",
     "fuzz": "node scripts/fuzz.mjs",
     "mutation": "node scripts/mutation.mjs",
-    "coverage": "node --experimental-test-coverage --test tests/auditor.test.js tests/ui.test.js"
+    "coverage": "node --experimental-test-coverage --test tests/auditor.test.js tests/ui.test.js",
+    "gate-visual": "node scripts/gate-visual.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  }
 }

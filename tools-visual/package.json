@@ -1,0 +1,1 @@
+{"dependencies":{"axe-core":"4.14.1","pixelmatch":"8.0.0","playwright-core":"1.66.0","pngjs":"7.0.0"},"description":"Ferramentas do gate visual: axe-core, Playwright Core, pixelmatch e pngjs, com lockfile versionado e npm ci.","name":"memoria-sem-chave-tools-visual","private":true,"version":"1.0.0"}

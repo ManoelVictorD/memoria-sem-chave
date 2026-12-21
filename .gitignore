@@ -3,3 +3,5 @@ coverage/
 dist/
 _site/
 *.log
+tests/visual/atual-*.png
+tests/visual/diff-*.png
