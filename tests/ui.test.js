@@ -38,3 +38,24 @@ test("acessibilidade basica: rotulos, live region e pular para conteudo", () => 
   assert.match(html, /for="entrada"/);
   assert.match(html, /lang="pt-BR"/);
 });
+
+test("ESP-16 cores forcadas e ESP-20 runbook (resolucao 23/12/2026)", () => {
+  assert.match(css, /@media \(forced-colors: active\)/);
+  const bloco = css.slice(css.indexOf("@media (forced-colors: active)"));
+  assert.ok(bloco.length > 700);
+  for (const trecho of ["background: Canvas", "color: CanvasText",
+    "color: LinkText", "background: ButtonFace", "color: GrayText",
+    ":focus-visible", "outline: 3px solid Highlight",
+    "forced-color-adjust: auto"]) {
+    assert.ok(bloco.includes(trecho), trecho);
+  }
+  assert.ok(!css.includes("forced-color-adjust: none"));
+  const rb = readFileSync("RUNBOOK.md", "utf8");
+  for (const secao of ["## Escopo", "## Subida local", "## Publicação",
+    "## Saúde e verificação", "## Incidente", "## Rollback",
+    "## Contatos e papéis"]) {
+    assert.ok(rb.includes(secao), secao);
+  }
+  assert.ok(!rb.includes("\u2014"));
+  assert.ok(!rb.toLowerCase().includes("canarytoken"));
+});
