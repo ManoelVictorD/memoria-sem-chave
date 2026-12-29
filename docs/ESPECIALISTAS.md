@@ -37,3 +37,25 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `df7c0c075b7bf2bda0f
 ## ESP-01 Produto: passada de 29/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `045706f06e5ce4dafe763d4bd5de280aa7a1c8dc` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo A da passada de 29/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as duas práticas que completam as nove do catálogo ESP-01 neste repo: teste de porta falsa com candidata específica do produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada do artefato ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, quatro perguntas abertas, respostas fora da ordem crescente contadas e tratadas por critério declarado, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo só como referência de percepção e decisão final cruzada com custo, margem e teste real de compra. Nenhum número, usuário, métrica, amostra ou preço inventado como fato; hipótese e estimativa registradas como tais. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Memória auditada, ESP-08 a ESP-14 em 29/12/2026
+
+HEAD base `aaad0af96fdd74d7d42c860b2099680a82c8b736`, relido antes da
+edição. Ferramenta local que inventaria pontes MCP sem explorar falha
+alguma: a passada cobrou exatamente essa promessa.
+
+Quatro N/A nomeados e buscados, não presumidos. ESP-08: sem Electron ou
+janela desktop, página estática e CLI. ESP-09: sem firmware ou dispositivo.
+ESP-10: sem serviço de demanda variável nem Kubernetes, decisão com os
+números próprios da página em `docs/SLO.md`. ESP-11: sem limite de uso
+único e sem servidor HTTP próprio, logo sem corrida de registro e sem
+parâmetro de requisição para poluir; a configuração auditada é dado lido,
+nunca requisição executada. ESP-12 PASSA pela verificação de integridade
+da release em `SECURITY.md`, porque auditor de exposição alheia precisa de
+origem provada; autorização por objeto é N/A sem contas nem objetos
+guardados. ESP-13 PASSA com configuração colada só em memória, segredo
+redigido e impacto fundamentado em `PRIVACY.md`. ESP-14 PASSA com caso de
+uso da pessoa dona do agente, ponte aberta reprovando, configuração fechada
+passando, entrada vazia sem invenção e segredo na URL fora do relatório, em
+`tests/esp08-14-20261229.test.js`, agora incluído nos scripts de teste e
+cobertura do `package.json`.

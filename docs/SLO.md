@@ -36,3 +36,14 @@ página respondeu naquela hora, não mede latência de usuário real nem
 cobre queda entre duas verificações. Não há telemetria de uso,
 porque a ferramenta não coleta nada; latência é controlada pelo
 orçamento de peso acima e pelo gate visual no CI.
+
+## Capacidade sem servidor (29/12/2026, A190 e A192)
+
+Página estática no GitHub Pages e CLI local, sem processo residente nosso e
+sem demanda variável para planejar: os números próprios já medidos são o
+orçamento de peso da página e a verificação horária de disponibilidade
+declarados neste SLO, e a análise determinística roda no aparelho de quem
+usa. Pico de leitura é absorvido pelo Pages. Não há Kubernetes, Deployment
+ou réplica no repositório, buscado em 29/12/2026, logo PodDisruptionBudget
+é N/A por superfície inexistente, e nenhuma margem de instância é prometida
+onde não há instância.
