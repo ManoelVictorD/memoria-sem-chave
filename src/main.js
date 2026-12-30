@@ -177,5 +177,6 @@ if (exemploInicial && EXEMPLOS[exemploInicial]) {
 // PWA instalável: registra o service worker da casca. Sem suporte ou
 // fora de contexto seguro, a ferramenta abre igual, sem rede.
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").catch(() => {});
+  navigator.serviceWorker.register("sw.js")
+    .catch(() => undefined); // sem service worker a auditoria abre igual, só sem a casca offline
 }

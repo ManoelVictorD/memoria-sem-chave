@@ -47,3 +47,7 @@ usa. Pico de leitura é absorvido pelo Pages. Não há Kubernetes, Deployment
 ou réplica no repositório, buscado em 29/12/2026, logo PodDisruptionBudget
 é N/A por superfície inexistente, e nenhuma margem de instância é prometida
 onde não há instância.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-30)
+
+Neste auditor, chamar uma pessoa exige urgência, ação possível e impacto visível ao mesmo tempo. Urgência é o relatório aprovando ponte aberta, omitindo achado grave ou ecoando segredo que a pessoa colou para conferir. Ação possível é quem atender conseguir retirar a página, corrigir a regra ou avisar quem já auditou para trocar a credencial exposta. Impacto visível é o dono do agente lendo que está protegido e mantendo a ponte do jeito que está. Exemplo desatualizado sem veredito errado, casca offline falhando e captura de manifesto divergente não chamam ninguém; viram tarefa registrada, porque não mudam a conclusão que o usuário leva da auditoria.

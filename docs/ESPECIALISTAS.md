@@ -59,3 +59,9 @@ uso da pessoa dona do agente, ponte aberta reprovando, configuração fechada
 passando, entrada vazia sem invenção e segredo na URL fora do relatório, em
 `tests/esp08-14-20261229.test.js`, agora incluído nos scripts de teste e
 cobertura do `package.json`.
+
+## ESP-15 a ESP-21 (2026-12-30)
+
+Resultado por disciplina: ESP-15 N/A, ESP-16 PASSA, ESP-17 PASSA, ESP-18 PASSA, ESP-19 PASSA, ESP-20 PASSA, ESP-21 N/A.
+
+A ferramenta audita a ponte do agente a partir de configuração colada; o dano é relatório dizendo que está bem fechado quando a ponte segue aberta, ou segredo colado vazando no próprio relatório. ESP-16 já passava e foi conferido, título único e descritivo na página de auditoria. ESP-15 é N/A nomeado com busca feita por `img`, `picture`, fundo raster e `new Image`: nenhuma imagem de conteúdo na interface; os PNG são ícones e capturas de manifesto de instalação, fora do conteúdo exibido. ESP-17 justificou no lugar a falha de registro do service worker, porque a auditoria abre igual sem a casca offline, e declarou o arquivo ilegível pulado pelo `check-links.py`. ESP-18 criou o `.env.example` das ferramentas, `CHROMIUM_EXECUTABLE` e `CI`, sem segredo algum, coerente com um produto que roda sem chave, e fechou o `.gitignore` para `.env` e variantes preservando o exemplo. ESP-19 já estava conforme e foi relido no workflow: revisão de dependência só em `pull_request`, `fail-on-severity: high` e action fixada por SHA completo. ESP-21 é N/A nomeado após busca por treino, inferência, embedding e biblioteca de modelo: nenhuma superfície; o inventário e os achados saem de regra determinística sobre o texto colado, sem modelo servindo resposta para validar.

@@ -5,3 +5,8 @@ _site/
 *.log
 tests/visual/atual-*.png
 tests/visual/diff-*.png
+
+# Ambiente local nunca vai para o repositorio; so o exemplo sem valor real.
+.env
+.env.*
+!.env.example
