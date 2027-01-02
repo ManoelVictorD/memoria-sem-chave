@@ -160,3 +160,45 @@ Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
 - Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
 - Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
 - Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 29/12/2026, nenhuma faixa é afirmada.
+
+## ESP-01 Produto: análise conjunta, MoSCoW, RICE, OKR e mapeamento de histórias (passada de 02/01/2027)
+
+### Análise conjunta de escolha
+
+Desenho de análise conjunta (conjoint analysis) deste produto, com atributos e níveis para a escolha da equipe com agente de memória persistente: cobertura da auditoria (só configuração MCP colada, configuração e inventário de portas, configuração, portas e pontes HTTP em contêiner), entrega do achado (nota e severidade, inventário sem segredos com achados por severidade, roteiro de correção e rotação em português com progresso marcável), recorrência (auditoria avulsa, auditoria recorrente com histórico de achados, recorrente com aviso de ponte nova), preço por equipe e por mês (três faixas em reais). Tarefas com três pacotes de auditoria e a opção de seguir sem auditar, que é como a ponte sem autenticação fica aberta hoje. A utilidade parcial separa cobertura de roteiro executável, e onde a recorrência com histórico sustenta preço por equipe. Nenhuma coleta feita: o desenho fica registrado para a pergunta de preço não nascer solta. Fonte do método: Green e Srinivasan, Conjoint Analysis in Consumer Research. Nenhum número de preferência é afirmado antes da coleta: atributo, nível e tarefa ficam declarados para a utilidade parcial nascer da escolha, e não de opinião sobre item solto.
+
+### Priorização MoSCoW por prazo fixo
+
+Prazo fixo que manda nesta priorização: ciclo de auditoria da memória do agente, com segunda auditoria limpa como critério de fechamento de cada rodada. Fonte do método: Clegg e Barker, MoSCoW prioritisation do método DSDM. Com data que não anda, a pergunta deixa de ser o que é bom e passa a ser o que precisa existir quando o prazo chegar.
+
+Must have, sem o que o prazo chega e o produto falha: inventário sem segredos a partir da configuração MCP colada ou do inventário de portas, achados por severidade e nota, sem requisição de rede e sem exibir segredo.
+Should have, importante e esperado, mas o prazo não quebra sem ele: roteiro de correção e rotação em português na ordem de execução, com progresso marcável e relatório guardável sem credencial.
+Could have, entra se sobrar fôlego depois do Must e do Should provados: histórico de achados entre auditorias e aviso quando ponte nova aparecer no inventário seguinte.
+Won't have neste ciclo, fora por decisão registrada e não por esquecimento: exploração da falha, scanner de rede e correção automática na máquina da equipe, porque auditar e orientar não é invadir nem mexer no ambiente alheio.
+
+### Pontuação RICE
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| roteiro de rotação por tipo de segredo exposto na ponte | 450 | 2 | 90% | 1 | 810 | fechar a porta sem girar o que vazou deixa a chave velha valendo |
+| comparação entre auditorias mostrando o que abriu e o que fechou | 500 | 3 | 80% | 2 | 600 | ponte nova aberta depois da limpeza é o achado que a auditoria avulsa não vê |
+| relatório guardável com a nota e os achados para a revisão da equipe | 600 | 1 | 90% | 1 | 540 | prova guardada é o que transforma auditoria em decisão registrada |
+| inventário de pontes HTTP em contêiner além da configuração MCP | 400 | 2 | 70% | 2 | 280 | ponte em contêiner escapa de quem só lê o arquivo de configuração |
+| exemplos de configuração segura por cliente MCP conhecido | 550 | 1 | 80% | 2 | 220 | exemplo certo encurta a correção de quem nunca configurou autenticação |
+
+Ordenação resultante: 1º roteiro de rotação por tipo de segredo exposto na ponte (810); 2º comparação entre auditorias mostrando o que abriu e o que fechou (600); 3º relatório guardável com a nota e os achados para a revisão da equipe (540); 4º inventário de pontes HTTP em contêiner além da configuração MCP (280); 5º exemplos de configuração segura por cliente MCP conhecido (220). Limiar de corte deste ciclo: RICE de pelo menos 410; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+### OKR do ciclo
+
+Objetivo: Memória do agente fechada para quem alcança a porta, com inventário do que estava aberto e rotação do que pode ter vazado, sem a auditoria virar o vazamento.
+Resultados-chave: (1) linha de base hoje, auditoria com inventário, severidade e roteiro entregue, sem comparação entre rodadas; meta, comparação entregue mostrando ponte aberta e fechada entre auditorias, sem segredo no relatório. (2) linha de base hoje, nenhuma contagem publicada de padrões de ponte sem autenticação reconhecidos; meta, contagem publicada e 100% dos relatórios sem credencial, conferido por teste. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as três primeiras da ordenação entregues com CI verde e zero requisição de rede na auditoria.
+KR de incidente evitado não entra: sem coleta de equipe, mede-se achado provado e segredo nunca exibido. Fonte do método: Doerr, Measure What Matters, sobre objetivos e resultados-chave.
+
+### Mapeamento de histórias do usuário
+
+Mapa de histórias (story mapping) deste produto, lido da esquerda para a direita na ordem em que a pessoa vive a tarefa. Espinha dorsal, as atividades em sequência: subir o agente com memória persistente, colar a configuração ou o inventário de portas, ler o que está aberto e a severidade, executar o roteiro marcando progresso e auditar de novo até fechar limpo. Fonte do método: Patton, User Story Mapping.
+
+Esqueleto andante, a primeira fatia horizontal que atravessa a espinha inteira e já entrega valor de ponta a ponta: auditoria avulsa com inventário sem segredos, achados por severidade e roteiro em português, porque é o menor ciclo que já fecha a porta.
+Fatias seguintes, em ordem de liberação e sempre cortando a espinha inteira em vez de aprofundar um ponto só: a fatia seguinte compara rodadas e guarda histórico de achados; depois vêm o inventário de pontes em contêiner e os exemplos de configuração segura, que ampliam a cobertura sem mudar o ciclo. História nova entra no mapa na atividade certa antes de entrar na fila, para nenhuma funcionalidade nascer fora da jornada de quem usa.
